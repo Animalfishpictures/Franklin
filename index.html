@@ -1,0 +1,40 @@
+<html>
+<head>
+  <title>Franklin connect</title>
+  <style>
+    body { background: black; color: lime; font-family: monospace; padding: 20px; }
+    #bar { width: 0%; height: 30px; background: lime; transition: width 1s; }
+    #progress { background: #222; width: 100%; margin-top: 20px; }
+    #skull-image { width: 600px; display: block; margin: 20px auto; }
+  </style>
+</head>
+<body>
+  <h1>Franklin connect</h1>
+  <p id="status">Инициализация...</p>
+  <div id="progress"><div id="bar"></div></div>
+  <img id="skull-image" src="skull.png" alt="Flaming Skull">
+
+  <script>
+    let bar = document.getElementById("bar");
+    let status = document.getElementById("status");
+    let steps = [
+      "Подключение к облаку Tuya...",
+      "Получение root-доступа...",
+      "Сканирование устройства...",
+      "Обнаружено: нестабильное поведение",
+      "Франклин активирован",
+      "Контроль передан"
+    ];
+    let i = 0;
+    let interval = setInterval(() => {
+      bar.style.width = ((i+1)*20) + "%";
+      status.innerText = steps[i];
+      i++;
+      if (i === steps.length) {
+        clearInterval(interval);
+        fetch('/trigger');
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
